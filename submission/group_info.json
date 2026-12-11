@@ -1,9 +1,15 @@
 {
-  "group_name": "TODO",
+  "group_name": "Minecraft",
   "members": [
-    {"name": "TODO", "student_id": "TODO", "role": "Infra & Sweep Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Data & Probe Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Core Pipeline Lead"},
-    {"name": "TODO", "student_id": "TODO", "role": "Stress Test & QA Lead"}
+    {
+      "name": "Nguyễn Anh Tú",
+      "student_id": "2A202603434",
+      "role": "Infra & Sweep Lead + Data & Probe Lead"
+    },
+    {
+      "name": "Bùi Đăng Quang",
+      "student_id": "2A202603640",
+      "role": "Core Pipeline Lead + Stress Test & QA Lead"
+    }
   ]
 }
