@@ -29,4 +29,13 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Vai trò: Infra & Sweep Lead + Data & Probe Lead
 - Phần đã làm (file / commit): `src/lab25/geometry.py`, `src/lab25/probe.py`, `find_sweet_spot` trong `src/lab25/sweep.py`, `submission/converter.py`; host Colab; (xem lịch sử commit nhánh `anhtu`)
 - Điều đã hiểu được:
+  - Mọi box dùng một hệ chuẩn duy nhất `[xmin, ymin, xmax, ymax]` trong 0–1000; box hợp lệ phải có `0 <= min < max <= 1000` và tỉ lệ diện tích nằm trong (0.002, 0.90). IoU dùng để so box dự đoán với box gold, ngưỡng 0.5 quyết định box còn "sống".
+  - Convention Probe thử 6 giả thuyết (3 thang đo `norm1000`, `relative01`, `absolute_pixels` nhân 2 thứ tự trục `xyxy`, `yxyx`) và chọn giả thuyết cho mean IoU cao nhất trên 3 ảnh probe; converter phải theo số đo thật trên endpoint của nhóm, không theo tài liệu đọc thêm.
+  - Token-Budget Sweep gửi cùng một prompt ở nhiều mức `max_pixels`; sweet spot là mức thấp nhất mà box vẫn còn sống.
+  - Với N=3, Wilson 95% CI rất rộng (ví dụ 2/3 cho khoảng khoảng 0.21 đến 0.94), nên kết quả chỉ minh hoạ.
+  - Mọi lời gọi model ghi vào `raw_traces.jsonl` theo hash chain, nên chỉ một máy được ghi tại một thời điểm.
 - Khó khăn và cách xử lý:
+  - Cài thư viện trên Colab báo cảnh báo xung đột `torchtune` và `datasets`: đây là cảnh báo không chặn vì notebook cố ý gỡ `datasets`; bỏ qua và chạy tiếp.
+  - Công cụ `run_lab.py check` đòi 3–4 thành viên trong `group_info.json`, trong khi nhóm có 2 người (coach đã chấp nhận): không sửa code của lab, hỏi coach cách xử lý khi chấm.
+  - Chưa có ảnh khi bắt đầu nên phần ảnh BYOD bàn giao cho Quang; phần code không cần ảnh làm trước.
+- Hỗ trợ AI: có dùng Claude (Anthropic) để viết và giải thích `geometry.py`, `probe.py`, `find_sweet_spot`, `converter.py` và hướng dẫn chạy Colab; các test public tương ứng đã pass trên máy tôi.
